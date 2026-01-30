@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SDIHS - The Safe Mind Project</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f7f1;
+}
+
+/* HEADER */
+header {
+    background-color: #dcd6ca;
+    padding: 15px;
+    text-align: center;
+    color: #4a4a4a;
+    font-weight: bold;
+}
+
+/* TOP NAVIGATION */
+ul.nav {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #b8b0a9;
+}
+
+ul.nav li {
+    position: relative;
+}
+
+ul.nav li a {
+    color: #3a3a3a;
+    padding: 14px 16px;
+    text-decoration: none;
+    display: block;
+}
+
+ul.nav li a:hover {
+    background-color: #e6dfd5;
+    color: #000;
+}
+
+/* DROPDOWN */
+ul.dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #e4dfd9;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    min-width: 220px;
+    z-index: 10;
+}
+
+ul.dropdown li a {
+    padding: 12px;
+}
+
+ul.nav li:hover .dropdown {
+    display: block;
+}
+
+/* MAIN LAYOUT */
+.container {
+    display: flex;
+    min-height: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 30%;
+    background-color: #e4dfd9;
+    padding: 20px;
+    color: #4a4a4a;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 12px;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #5a574f;
+    display: block;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.sidebar ul li a:hover {
+    background-color: #cfc8be;
+    color: #2c2b28;
+}
+
+/* CONTENT */
+article {
+    width: 70%;
+    padding: 20px;
+    background-color: #fff;
+    color: #4a4a4a;
+    border-left: 4px solid #b8b0a9;
+    min-height: 100%;
+}
+
+/* FOOTER */
+footer {
+    background-color: #b8b0a9;
+    color: #3a3a3a;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    .sidebar, article {
+        width: 100%;
+        border-left: none;
+        border-top: 4px solid #b8b0a9;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-weight: normal; font-size: 16px;">
+        Santo Domingo Integrated High School
+    </h3>
+</header>
+
+<!-- TOP NAVIGATION (ORDER CHANGED ONLY) -->
+<ul class="nav">
+    <li><a href="#" onclick="loadContent('home')">Home</a></li>
+
+    <li>
+        <a href="#">Activities ▾</a>
+        <ul class="dropdown">
+            <li><a href="#" onclick="loadContent('act1')">Activity One</a></li>
+            <li><a href="#" onclick="loadContent('act2')">Activity Two</a></li>
+            <li><a href="#" onclick="loadContent('act3')">Activity Three</a></li>
+        </ul>
+    </li>
+
+    <li>
+        <a href="#">Assessment ▾</a>
+        <ul class="dropdown">
+            <li><a href="#" onclick="loadContent('assessment')">Assessment</a></li>
+            <li><a href="#" onclick="loadContent('quiz1')">Quiz Set 1 (5 items)</a></li>
+            <li><a href="#" onclick="loadContent('quiz2')">Quiz Set 2 (5 items)</a></li>
+            <li><a href="#" onclick="loadContent('quiz3')">Quiz Set 3 (5 items)</a></li>
+            <li><a href="#" onclick="loadContent('quiz4')">Quiz Set 4 (5 items)</a></li>
+        </ul>
+    </li>
+
+    <li><a href="#" onclick="loadContent('first')">First Quarter</a></li>
+    <li><a href="#" onclick="loadContent('second')">Second Quarter</a></li>
+    <li><a href="#" onclick="loadContent('about')">About</a></li>
+</ul>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+    <ul>
+        <li><a href="#" onclick="loadContent('content')">Content</a></li>
+        <li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+        <li><a href="#" onclick="loadContent('legal')">Legal Basis</a></li>
+        <li><a href="#" onclick="loadContent('reference')">Reference</a></li>
+    </ul>
+</nav>
+
+<!-- CONTENT AREA -->
+<article id="content">
+    <h2>Content</h2>
+    <p>
+        The Safe Mind Project is a student-created space that encourages positivity,
+        emotional wellness, and kindness for everyone.
+    </p>
+    <p>
+        The website offers simple tips, calming messages, and supportive content to help
+        students take care of their mental wellness.
+    </p>
+    <p>
+        A place built by students, for students—where calm thoughts, helpful advice,
+        and uplifting messages come together.
+    </p>
+    <p>
+        Explore stories, tips, and reminders that help you stay grounded, hopeful,
+        and mentally strong.
+    </p>
+    <!-- IMAGE ADDED ON RIGHT -->
+    <img src="sf.jpeg" 
+        
+         style="float:right; width:300px; margin-left:20px; border-radius:10px; border:2px solid #b8b0a9;">
+</article>
+
+</div>
+
+<footer>
+    <p>© Fourth Year Students Batch 2025–2026</p>
+</footer>
+
+<script>
+function loadContent(section) {
+    const content = document.getElementById("content");
+
+    if (section === "content") {
+        content.innerHTML = `
+            <h2>Content</h2>
+            <p>The Safe Mind Project is a student-created space that encourages positivity,
+            emotional wellness, and kindness for everyone.</p>
+            <p>The website offers simple tips, calming messages, and supportive content to help
+            students take care of their mental wellness.</p>
+            <p>A place built by students, for students—where calm thoughts, helpful advice,
+            and uplifting messages come together.</p>
+            <p>Explore stories, tips, and reminders that help you stay grounded, hopeful,
+            and mentally strong.</p>
+        `;
+    }
+
+    else if (section === "objectives") {
+        content.innerHTML = `
+            <h2>Objectives</h2>
+            <ol>
+                <li>To design and develop The Safe Mind Project website promoting mental wellness and kindness.</li>
+                <li>To encourage positive mental health awareness among students.</li>
+                <li>To apply ICT skills in creating an engaging student-centered website.</li>
+                <li>To provide accessible resources that support emotional well-being.</li>
+            </ol>
+        `;
+    }
+
+    else if (section === "legal") {
+        content.innerHTML = `
+            <h2>Legal Basis</h2>
+            <ul>
+                <li><b>Republic Act No. 10533</b> – Enhanced Basic Education Act of 2013</li>
+                <li><b>Republic Act No. 11036</b> – Philippine Mental Health Act</li>
+                <li><b>Republic Act No. 9155</b> – Governance of Basic Education Act of 2001</li>
+                <li>Department of Education Policies on Student Welfare</li>
+            </ul>
+        `;
+    }
+
+    else if (section === "reference") {
+        content.innerHTML = `
+            <h2>Reference</h2>
+            <ul>
+                <li>Republic Act No. 10533</li>
+                <li>Republic Act No. 11036</li>
+                <li>Republic Act No. 9155</li>
+                <li>Department of Education Guidelines</li>
+            </ul>
+        `;
+    }
+
+    else if (section === "first") {
+        content.innerHTML = `
+            <h2>First Quarter</h2>
+             <a href="Jessie.html">CORE VALUES</a><br>
+        `;
+    }
+
+    else if (section === "second") {
+        content.innerHTML = `
+            <h2>Second Quarter</h2>
+             <a href="E eportfolio.html">e-portfolio</a><br> 
+             <a href="earthquake.html">list</a><br>
+               <a href="roar.html">table</a><br>
+        `;
+    }
+
+    else if (section === "about") {
+        content.innerHTML = `
+            <h2>About</h2>
+            <p>
+                <a href="https://www.facebook.com/share/1AXdT7bYqX/">Clayd Abuloc</a><br>
+                <a href="https://www.facebook.com/share/1AgKHLK8wy/">Neil B. Maling</a><br>
+                <a href="https://www.facebook.com/jermae.marasigan.2025">Jermae Marasigan</a><br>
+                <a href="https://www.facebook.com/kimberly.jane.santillan.2024">Kimberly Santillan</a><br>
+                <a href="https://www.facebook.com/santos.jessie.209703">Santos Jessie C.</a>
+            </p>
+        `;
+    }
+
+    else if (section === "home") {
+        content.innerHTML = `
+            <h2>Mission</h2>
+            <p>
+            To protect and promote the right of every Filipino to quality, equitable,p culture-based, and complete basic education where:<br>
+            Students learn in a child-friendly, gender sensitive, safe and motivating environment<br>
+            nurture every learner<br>
+            Teachers facilitate learning and constantly Administrators and staff, as stewards of the institution, ensure an enabling and
+            supportive environment for effective learning to happen<br>
+            Family, community and other stakeholders are actively engaged and share responsibility for developing lifelong learners
+            </p>
+
+            <h3>Vision</h3>
+            <p>
+            We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential and contribute meaningfully to building the nation.
+            As a learner-centered public institution, the Department of Education continuously improves itself to better serve its stakeholders
+            </p>
+
+            <h4>Core values</h4>
+            <p>
+            Maka-diyos<br>
+            Maka-tao<br>
+            Makakalikasan<br>
+            Makabansa
+            </p>
+        `;
+    }
+
+    /* ACTIVITIES AND QUIZZES */
+    else if (section === "act1") {
+        content.innerHTML = `
+🌈 Activity Title: “MOVE, BREATHE, AND SMILE”<br><br>
+🎯 PURPOSE <br><br>
+-To reduce stress and anxiety<br><br>
+-To promote peace of mind<br><br>
+-To improve physical movement and mental health<br><br>
+🏃‍♀️ ACTIVITY DESCRIPTION <br><br>
+1️⃣ WARM-UP: SHAKE THE STRESS (5 MINUTES)<br><br>
+-Arm circles, neck rolls, and stretching<br><br>
+-While moving, students say quietly:<br><br>
+“I am calm. I am okay.”<br><br>
+*MENTAL HEALTH BENEFIT: Releases tension and prepares the mind and body.<br><br>
+2️⃣ MAIN ACTIVITY: EMOTION MOVEMENT GAME (10–15 MINUTES)<br><br>
+-Happy – jump and smile<br><br>
+-Angry – stomp slowly, then breathe deeply<br><br>
+-Sad – slow walk, hands on chest<br><br>
+-Calm – slow stretching and deep breathing<br><br>
+*MENTAL HEALTH BENEFIT: Helps express emotions in a healthy way through movement.<br><br>
+3️⃣ BREATHING WALK (5 MINUTES)<br><br>
+-Walk slowly around the area<br><br>
+-Inhale for 4 steps, exhale for 4 steps<br><br>
+*MENTAL HEALTH BENEFIT: Improves focus and gives peace of mind.<br><br>
+4️⃣ COOL DOWN: GRATITUDE STRETCH (5 MINUTES)<br><br>
+-Sit or stand in a circle<br><br>
+-Stretch arms and legs slowly<br><br>
+-Each participant says one thing they are thankful for<br><br>
+*MENTAL HEALTH BENEFIT: Encourages positive thinking and emotional balance
+        `;
+    }
+
+    else if (section === "act2") {
+        content.innerHTML = `
+Activity: “Find Your Calm Moment”<br><br>
+Goal<br><br>
+Help students ease stress by doing a simple, calm activity physically while reflecting silently.<br><br>
+Step 1: Instructions (on website)<br><br>
+Find a comfortable spot to sit or stand.<br><br>
+Take 3 slow deep breaths and notice how your body feels.<br><br>
+Look around you and choose one small thing that makes you feel calm (light, sound, object, smell, memory).<br><br>
+Focus on it quietly for 1–2 minutes.<br><br>
+Step 2: Do (Physical + Reflection)<br><br>
+Students physically observe / touch / breathe with their chosen object or spot.<br><br>
+While doing it, they silently notice:<br><br>
+How their body feels<br><br>
+What thoughts or emotions come up<br><br>
+Any small positive feeling they can hold<br><br>
+(No writing yet — just mental reflection while physically doing it)<br><br>
+Step 3: Optional Quick Reflection<br><br>
+After the 1–2 minutes, write 1–2 sentences max about what you noticed or how you felt.<br><br>
+Example:<br><br>
+“Watching the sunlight made me feel calm.”<br><br>
+“The sound of leaves helped me relax.”<br><br>
+✅ Why This Works<br><br>
+Students are moving / observing physically → not stuck writing<br><br>
+Reflection happens naturally while doing the activity → no essay stress<br><br>
+Quick writing just to capture feelings → minimal pressure<br><br>
+Perfect for a stress-easing website activity
+        `;
+    }
+
+    else if (section === "act3") {
+        content.innerHTML = `
+Activity: “Gratitude Jar”<br><br>
+Goal:<br>
+-To promote positive thinking and emotional awareness<br>
+-To encourage daily reflection and stress relief<br><br>
+Instructions:<br>
+1. Take a jar, cup, or small container.<br>
+2. Each day, write **one thing you are grateful for** on a small piece of paper.<br>
+3. Place the paper in the jar.<br>
+4. At the end of the week, read all your notes and reflect on the positive moments.<br><br>
+Why it works:<br>
+- Boosts mood and resilience.<br>
+- Encourages mindfulness and positivity.<br>
+- Simple daily habit for mental wellness.
+        `;
+    }
+
+    else if (section === "quiz1") {
+        content.innerHTML = `
+SET 1<br><br>
+1. What is the core purpose of The Safe Mind Project?<br>
+A) A platform for academic tutoring<br>
+B) A student-created space encouraging positivity, emotional wellness, and kindness<br>
+C) A school news portal<br>
+D) A sports team coordination site<br><br>
+2. Who built and is The Safe Mind Project intended for?<br>
+A) Teachers, for staff development<br>
+B) Parents, for parenting tips<br>
+C) Students, by students<br>
+D) Administrators, for school policy updates<br><br>
+3. What kind of content does the website offer to support mental wellness?<br>
+A) Advanced medical treatments<br>
+B) Simple tips, calming messages, and supportive resources<br>
+C) Career counseling services<br>
+D) Exam review materials<br><br>
+4. Which school is associated with The Safe Mind Project?<br>
+A) Santo Domingo Elementary School<br>
+B) Santo Domingo Integrated High School (SDIHS)<br>
+C) Santo Domingo College<br>
+D) Santo Domingo Technical Institute<br><br>
+5. What feeling does the project aim to help users maintain?<br>
+A) Competitive drive at all times<br>
+B) Grounded, hopeful, and mentally strong mindset<br>
+C) Constant excitement and energy<br>
+D) Detachment from daily stressors
+        `;
+    }
+
+    else if (section === "quiz2") {
+        content.innerHTML = `
+SET 2<br><br>
+1. What phrase best describes The Safe Mind Project’s community focus?<br>
+A) "Where strict rules guide behavior"<br>
+B) "Where calm thoughts, helpful advice, and uplifting messages come together"<br>
+C) "Where academic rankings are prioritized"<br>
+D) "Where social events are planned"<br><br>
+2. Which batch developed the project (as shown on the site)?<br>
+A) Third Year Students Batch 2024-2025<br>
+B) Fourth Year Students Batch 2025-2026<br>
+C) Second Year Students Batch 2026-2027<br>
+D) First Year Students Batch 2023-2024<br><br>
+3. What is NOT a goal of The Safe Mind Project?<br>
+A) Support mental wellness<br>
+B) Promote kindness<br>
+C) Encourage emotional well-being<br>
+D) Organize school fundraisers<br><br>
+4. The website’s content is designed to be:<br>
+A) Complex and research-heavy<br>
+B) Simple, accessible, and supportive<br>
+C) Focused on entertainment only<br>
+D) Limited to senior students<br><br>
+5. What section header (as seen in the screenshot) introduces the project’s mission?<br>
+A) "First Quarter"<br>
+B) "About"<br>
+C) "Content"<br>
+D) "Legal Basis"
+        `;
+    }
+
+    else if (section === "quiz3") {
+        content.innerHTML = `
+Quiz no. 1<br><br>
+What is mental health all about?<br><br>
+How can I cope with stress and burnout?<br><br>
+Can functional depression be treated? How?<br><br>
+Why is it important to study and understand about mental health?<br><br>
+Who could be the person you'll ask for help, when you feel it triggered your stress and trauma?<br><br>
+        `;
+    }
+
+    else if (section === "quiz4") {
+        content.innerHTML = `
+Quiz Set 4: Daily Mental Wellness Habits<br><br>
+1. Which habit can help improve your mental health daily?<br>
+A) Avoiding all challenges<br>
+B) Regular physical activity<br>
+C) Ignoring your feelings<br>
+D) Staying up all night<br><br>
+2. Why is taking breaks important for mental wellness?<br>
+A) It wastes time<br>
+B) It helps reduce stress and recharge energy<br>
+C) It’s only for lazy people<br>
+D) It stops learning<br><br>
+3. Which of these is a way to practice mindfulness?<br>
+A) Checking your phone constantly<br>
+B) Focusing on breathing and the present moment<br>
+C) Complaining about problems<br>
+D) Multitasking all the time<br><br>
+4. Why is talking to someone you trust important?<br>
+A) They can solve all your problems<br>
+B) Sharing feelings reduces stress and helps you feel supported<br>
+C) It is unnecessary<br>
+D) It makes you weak<br><br>
+5. What is the easiest way to keep a positive mindset daily?<br>
+A) Focus on things you’re thankful for<br>
+B) Only think about negative events<br>
+C) Compare yourself to others<br>
+D) Avoid social interaction<br><br>
+        `;
+    }
+}
+</script>
+
+</body>
+</html>
